@@ -3,7 +3,7 @@
 1. [User Bundling](#User-Bundling)
 2. [Authentication](#Authentication)
 
-This page contains information about custom middleware functions implemented in the app. A middleware function is a function that intercepts incoming requests and performs logic on them before returning them to the handler queue.
+This page contains information about custom middleware functions implemented in the app. A middleware function is a function that intercepts incoming requests and performs logic on them before forwarding them to the next handler in the queue.
 
 Some functions in this list are implemented for every request to the server, and some are only implemented for specific pages. In addition, some middleware is run before others. The order of the functions on this page reflects the run order of the middleware. This order is called the handler queue.
 
@@ -14,7 +14,7 @@ The path handler is the final destination for any request and is always last in 
 Individual information about when a function is run and for what pages can be found under the individual function headings.
 
 Some terms will be used on this page that may need explanation.
-- "The request being released" means that the function finishes its interception of the request and inserts it back into the request queue to be processed by the next handler in the queue, whether that is more middleware or the path handler.
+- "The request being forwarded" means that the function finishes its interception of the request and sends it to the next handler in the queue.
 
 Please note that this page does not include information about default middleware such as logging and error catching. Only custom middleware will be covered.
 
