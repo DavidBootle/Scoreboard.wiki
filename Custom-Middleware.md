@@ -3,7 +3,15 @@
 1. [User Bundling](#User-Bundling)
 2. [Authentication](#Authentication)
 
-This page contains information about custom middleware functions implemented in the app. A middleware function is a function that intercepts incoming requests and performs logic on them before sending them to their individual handlers. Some functions in this list are implemented for every request to the server, and some are only implemented for specific pages. In addition, some middleware is run before others. The order of the functions on this page reflects the run order of the middleware. For example, an incoming request is sent to the first function on this list, then the second, and so on. This order may be skipped for some paths that do not use certain middleware. For example, the authorization middleware is not run for pages that do not require authorization. The path handler is the final destination for any request and is always last in this order. Individual information about when a function is run and for what pages can be found under the individual function headings.
+This page contains information about custom middleware functions implemented in the app. A middleware function is a function that intercepts incoming requests and performs logic on them before returning them to the handler queue.
+
+Some functions in this list are implemented for every request to the server, and some are only implemented for specific pages. In addition, some middleware is run before others. The order of the functions on this page reflects the run order of the middleware. This order is called the handler queue.
+
+For example, an incoming request is sent to the first function on this list, then the second, and so on. This order may be skipped for some paths that do not use certain middleware. For example, the authorization middleware is not run for pages that do not require authorization.
+
+The path handler is the final destination for any request and is always last in the handler queue.
+
+Individual information about when a function is run and for what pages can be found under the individual function headings.
 
 Some terms will be used on this page that may need explanation.
 - "The request being released" means that the function finishes its interception of the request and inserts it back into the request queue to be processed by the next handler in the queue, whether that is more middleware or the path handler.
