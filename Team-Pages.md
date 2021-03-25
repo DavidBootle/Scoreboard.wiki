@@ -1,8 +1,9 @@
 # Contents
 
-| Title | Path | Method | Require Authentication | Require Master Authentication |
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
 | [Teams](#teams) | `/teams` | GET | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | GET\|POST | ✅ | ❌ |
 
 This page contains information about the paths starting with `/team`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
@@ -16,7 +17,7 @@ For information about what rendering pages means, see [Rendering Pages](https://
 
 ## Teams
 
-| Title | Path | Method | Require Authentication | Require Master Authentication |
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
 | [Teams](#teams) | `/teams` | GET | ✅ | ❌ |
 
@@ -40,3 +41,8 @@ When deleting a team, the browser will send you multiple confirmation messages. 
 | Method | Status Code | Status | Content |
 |---|---|---|---|
 | GET | 200 | OK | HTML for the requested page |
+
+## New Team
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [New Team](#new-team) | `/teams/newteam` | GET\|POST | ✅ | ❌ |
