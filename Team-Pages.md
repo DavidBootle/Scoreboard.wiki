@@ -3,7 +3,7 @@
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
 | [Teams](#teams) | `/teams` | [GET](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Team-Pages#teams) | ✅ | ❌ |
-| [New Team](#new-team) | `/teams/newteam` | GET & POST | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | [GET](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Team-Pages#get) & POST | ✅ | ❌ |
 
 This page contains information about the paths starting with `/team`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
