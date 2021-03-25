@@ -38,7 +38,7 @@ If an error occurs when running this function, then `req.user` is set to `null`,
 # Authentication
 
 #### Context
-This function is run on any paths that require authorization, marked in the code with `requireAuth`. In the documentation, any path marked with "AUTHENTICATION REQUIRED" or "MASTER AUTHENTICATION REQUIRED" is run through this function.
+This function is run on any paths that require authorization, marked in the code with `requireAuth`. In the documentation, any path marked as requiring authentication is run through this function.
 
 #### Description
 The purpose of this function is make sure that the user is authenticated before allowing the request to proceed to the path handler. That way, unauthenticated requests sent to paths that require authorization will be separated from the protected code.
@@ -59,7 +59,7 @@ The function checks whether the bundled user object is set to `null`. (See [User
 # Master User Authentication
 
 #### Context
-This function is run on any paths that require master authentication, marked in the code with `requireMasterAuth`. In the documentation, any path marked "MASTER AUTHENTICATION REQUIRED" is run through this function after being run through the regular authorization function.
+This function is run on any paths that require master authentication, marked in the code with `requireMasterAuth`. In the documentation, any path marked as requiring master authentication is run through this function after being run through the regular authorization function.
 
 #### Description
 The purpose of this function is to make sure that the user attempting to access the page is the master user before allowing the request to proceed to the path handler. That way, unauthenticated requests sent to paths that require master authorization will be separated from the protected code.
