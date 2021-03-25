@@ -2,8 +2,8 @@
 
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [Teams](#teams) | `/teams` | [GET](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Team-Pages#teams) | ✅ | ❌ |
-| [New Team](#new-team) | `/teams/newteam` | [GET](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Team-Pages#get) & POST | ✅ | ❌ |
+| [Teams](#teams) | `/teams` | [GET](#teams) | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | [GET](#get) & [POST](#post) | ✅ | ❌ |
 
 This page contains information about the paths starting with `/team`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
@@ -19,7 +19,7 @@ For information about what rendering pages means, see [Rendering Pages](https://
 
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [Teams](#teams) | `/teams` | GET | ✅ | ❌ |
+| [Teams](#teams) | `/teams` | [GET](#teams) | ✅ | ❌ |
 
 #### Description
 This path contains a list of the teams displayed on the scoreboard, organized by their team ids. It also contains management tools used to manage the teams on the scoreboard. The blue plus button on the top right of the teams list can be used to create a new team. In addition, each team has three buttons at the end of its row. In order from left to right, the buttons are: change score, edit team, and delete team.
@@ -45,10 +45,12 @@ When deleting a team, the browser will send you multiple confirmation messages. 
 ## New Team
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [New Team](#new-team) | `/teams/newteam` | [GET](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Team-Pages#get) | ✅ | ❌ |
-| [New Team](#new-team) | `/teams/newteam` | POST | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | [GET](#get) | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | [POST](#post) | ✅ | ❌ |
 
 ### GET
 
 #### Description
-This page contains a form that can be used to create a new team. The form contains three inputs: `Team Name`, `Team ID`, and `Initial Score`. All three of these inputs have validation requirements. For more information on these requirements, see the Validation Requirements section. Upon submission, client-side javascript code will send the inputted data to `/teams/newteam` via POST and wait for the server's response. If the server sends back an error message, the client-side javascript will process it and display an alert based on the server's response. If the servers sends back a success message, the client-side javascript will display a success message. To see all the possible responses from the server, see the POST path for New Team.
+This page contains a form that can be used to create a new team. The form contains three inputs: `Team Name`, `Team ID`, and `Initial Score`. All three of these inputs have validation requirements. For more information on these requirements, see the Validation Requirements section. Upon submission, client-side javascript code will send the inputted data to `/teams/newteam` via POST and wait for the server's response. If the server sends back an error message, the client-side javascript will process it and display an alert based on the server's response. If the servers sends back a success message, the client-side javascript will display a success message. To see all the possible responses from the server, see the [POST](#post) path for New Team.
+
+### POST
