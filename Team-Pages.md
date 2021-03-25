@@ -3,7 +3,7 @@
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
 | [Teams](#teams) | `/teams` | GET | ✅ | ❌ |
-| [New Team](#new-team) | `/teams/newteam` | GET\|POST | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | GET & POST | ✅ | ❌ |
 
 This page contains information about the paths starting with `/team`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
@@ -45,4 +45,10 @@ When deleting a team, the browser will send you multiple confirmation messages. 
 ## New Team
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [New Team](#new-team) | `/teams/newteam` | GET\|POST | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | GET | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | POST | ✅ | ❌ |
+
+### GET
+
+#### Description
+This page contains a form that can be used to create a new team. The form contains three inputs: `Team Name`, `Team ID`, and `Initial Score`. All three of these inputs have validation requirements. For more information on these requirements, see the Validation Requirements section. Upon submission, client-side javascript code will send the inputted data to `/teams/newteam` via POST and wait for the server's response. If the server sends back an error message, the client-side javascript will process it and display an alert based on the server's response. If the servers sends back a success message, the client-side javascript will display a success message. To see all the possible responses from the server, see the POST path for New Team.
