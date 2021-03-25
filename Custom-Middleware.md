@@ -2,6 +2,7 @@
 
 1. [User Bundling](#User-Bundling)
 2. [Authentication](#Authentication)
+3. [Master User Authentication](#Master-User-Authentication)
 
 This page contains information about custom middleware functions implemented in the app. A middleware function is a function that intercepts incoming requests and performs logic on them before forwarding them to the next handler in the queue.
 
@@ -37,7 +38,7 @@ If an error occurs when running this function, then `req.user` is set to `null`,
 # Authentication
 
 #### Context
-This function is run on any paths that require authorization, marked in the code with `requireAuth`. In the documentation, any path marked with "AUTHENTICATION REQUIRED" or "MASTER AUTHENTICATION REQUIRED" is first run through this function.
+This function is run on any paths that require authorization, marked in the code with `requireAuth`. In the documentation, any path marked with "AUTHENTICATION REQUIRED" or "MASTER AUTHENTICATION REQUIRED" is run through this function.
 
 #### Description
 The purpose of this function is make sure that the user is authenticated before allowing the request to proceed to the path handler. That way, unauthenticated requests sent to paths that require authorization will be separated from the protected code.
@@ -54,3 +55,22 @@ The function checks whether the bundled user object is set to `null`. (See [User
 |---|---|---|---|
 | GET | 302 | Temporary Redirect | `/login?to=${req.originalUrl}` |
 | POST | 401 | Unauthorized | `Invalid authorization token` |
+
+# Master User Authentication
+
+#### Context
+This function is run on any paths that require master authentication, marked in the code with `requireMasterAuth`. In the documentation, any path marked "MASTER AUTHENTICATION REQUIRED" is run through this function after being run through the regular authorization function.
+
+#### Description
+The purpose of this function is to make sure that the user attempting to access the page is the master user before allowing the request to proceed to the path handler. That way, unauthenticated requests sent to paths that require master authorization will be separated from the protected code.
+
+For this function, the bundled user object cannot be `null` because if it had been, it would have been blocked by [Authorization](#Authorization), preventing it from reaching this function. Therefore, we can evaluate the user object with the guarantee that it is a valid user object. This function checks to see if the bundled user object's account type is `master`. If it is, then the request is forwarded to the next handler in the queue. If it isn't then an error message is sent as a response and the request is not forwarded to the next handler in the queue.
+
+#### Logic
+1. If `req.user.accountType` is `master`, then the middleware forwards the request to the next handler in the queue.
+2. If `req.user.accountType` is not `master`, then an error code is sent. See the possible responses section for more detailed information.
+
+#### Possible Responses
+| Method | Status Code | Status | Content |
+|---|---|---|---|
+| ANY | 403 | Forbidden | `Must be master user to access this page.` |
