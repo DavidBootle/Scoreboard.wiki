@@ -1,6 +1,7 @@
 # Contents
 
-1. [Getting The Attached User](#Getting-The-Attached-User)
+1. [User Bundling](#User-Bundling)
+2. [Authentication](#Authentication)
 
 This page contains information about custom middleware functions implemented in the app. A middleware function is a function that intercepts incoming requests and performs logic on them before sending them to their individual handlers. Some functions in this list are implemented for every request to the server, and some are only implemented for specific pages. In addition, some middleware is run before others. The order of the functions on this page reflects the run order of the middleware. For example, an incoming request is sent to the first function on this list, then the second, and so on. This order may be skipped for some paths that do not use certain middleware. For example, the authorization middleware is not run for pages that do not require authorization. The path handler is the final destination for any request and is always last in this order. Individual information about when a function is run and for what pages can be found under the individual function headings.
 
@@ -9,7 +10,7 @@ Some terms will be used on this page that may need explanation.
 
 Please note that this page does not include information about default middleware such as logging and error catching. Only custom middleware will be covered.
 
-# Getting The Attached User
+# User Bundling
 #### Context
 This function is run on all incoming requests, and is the first custom middleware executed.
 
@@ -18,9 +19,30 @@ The purpose of this function is to bundle information about the user making the 
 
 #### Logic
 1. The function gets the `AuthToken` cookie from the request's cookies.
-2. If no authentication token is found in the cookies, then `req.user` is set to `null` and the middleware finishes.
+2. If no authentication token is found in the cookies, then `req.user` is set to `null` and the middleware releases the request.
 3. If an authentication token *is* found, then the app searches the database for a user object with a matching authentication token.
-4. If no matching user object is found, then `req.user` is set to `null` and the middleware finishes.
-5. If a matching user object was found, then `req.user` is set to the matching user object, and the middleware finishes.
+4. If no matching user object is found, then `req.user` is set to `null` and the middleware releases the request.
+5. If a matching user object was found, then `req.user` is set to the matching user object, and the middleware releases the request.
 
-If an error occurs when running this function, then `req.user` is set to `null`, and the middleware finishes. This way if there is a problem with the server, its default state is to deny all requests, rather than allowing unauthorized traffic. If the application ever starts denying all requests as unauthenticated, even when proper authentication is given, it may be that there is an issue with this function.
+If an error occurs when running this function, then `req.user` is set to `null`, and the middleware releases the request. This way if there is a problem with the server, its default state is to deny all requests, rather than allowing unauthorized traffic. If the application ever starts denying all requests as unauthenticated, even when proper authentication is given, it may be that there is an issue with this function.
+
+# Authentication
+
+#### Context
+This function is run on any paths that require authorization, marked in the code with `requireAuth`. In the documentation, any path marked with "AUTHENTICATION REQUIRED" or "MASTER AUTHENTICATION REQUIRED" is first run through this function.
+
+#### Description
+The purpose of this function is make sure that the user is authenticated before allowing the request to proceed to the path handler. That way, unauthenticated requests sent to paths that require authorization will be separated from the protected code.
+
+The function checks whether the bundled user object is set to `null`. (See [User Bundling](#User-Bundling)). If it isn't, then the user is authenticated, and the middleware releases the request to continue to the path handler. If it is, then the user is not authenticated, and a response is sent. The middleware doesn't release the request, and the request is never sent to the path handler. If the request was made with GET then the user is sent to the login page, and if the the request was made with POST, then an error message is sent.
+
+#### Logic
+1. If `req.user` is not `null`, the middleware releases the request.
+2. If `req.user` is `null` and the request was made with GET, then a redirect to the login page is sent instead. The `to` query parameter of the login page is set to the request's original url so that if the user then logs in, they will be sent to the page they were originally trying to access. See the possible responses section for more detailed information.
+3. If `req.user` is `null` and the request was made with POST, a 401 (Unauthorized) response is sent with an error message. See the possible responses section for more detailed information.
+
+#### Possible Responses
+| Method | Status Code | Status | Content |
+|---|---|---|---|
+| GET | 302 | Temporary Redirect | `/login?to=${req.originalUrl}` |
+| POST | 401 | Unauthorized | `Invalid authorization token` |
