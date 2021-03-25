@@ -10,7 +10,9 @@ All paths are passed through the [User Bundling](https://github.com/PSASchool/Pr
 
 Paths marked as requiring authentication are passed through the [Authentication](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware#authentication) middleware.
 
-# Teams
+# Pages
+
+## Teams
 
 | Title | Path | Method | Require Authentication | Require Master Authentication |
 |---|---|---|---|---|
