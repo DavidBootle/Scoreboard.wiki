@@ -45,7 +45,7 @@ When deleting a team, the browser will send you multiple confirmation messages. 
 ## New Team
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [New Team](#new-team) | `/teams/newteam` | GET | ✅ | ❌ |
+| [New Team](#new-team) | `/teams/newteam` | [GET](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Team-Pages#get) | ✅ | ❌ |
 | [New Team](#new-team) | `/teams/newteam` | POST | ✅ | ❌ |
 
 ### GET
