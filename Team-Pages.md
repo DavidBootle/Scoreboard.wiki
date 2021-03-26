@@ -22,14 +22,15 @@ For information about what rendering pages means, see [Rendering Pages](https://
 | [Teams](#teams) | `/teams` | [GET](#teams) | ✅ | ❌ |
 
 #### Description
+
 This path contains a list of the teams displayed on the scoreboard, organized by their team ids. It also contains management tools used to manage the teams on the scoreboard. The blue plus button on the top right of the teams list can be used to create a new team. In addition, each team has three buttons at the end of its row. In order from left to right, the buttons are: change score, edit team, and delete team.
 
 When deleting a team, the browser will send you multiple confirmation messages. To disable these confirmation messages, set the `confirm` query parameter to `false`. See the [Query Parameters](#query-parameters) section for more information.
 
 #### Query Parameters
-| Name | Value Type | Default Value | Description |
-|---|---|---|---|
-| `confirm` | `bool` | `true` | Controls whether to enable confirmation messages for deleting a team. Any value other than `false` will result in the default value `true` being used. |
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `confirm` | `bool` | ❌ | `true` | Controls whether to enable confirmation messages for deleting a team. Any value other than `false` will result in the default value `true` being used. |
 
 #### Logic
 1. Gets the confirmation variable from query parameters. If the query parameter is not set to `false`, then the value is set to `true`. Otherwise, the value is to `false`.
@@ -43,37 +44,7 @@ If an error occurs while executing this code, the page will instead render the e
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
 | GET | 200 | OK | HTML for the requested page | Normal operation |
-| GET | 500 | Internal Server Error | Error page | An error occurs when loading team data |
-
-## Teams 2
-
-| Title | Path | Method | Requires Authentication | Requires Master Authentication |
-|---|---|---|---|---|
-| [Teams]() | `/teams` | [GET]() | ✅ | ❌ |
-
-#### Description
-
-The description for the path goes here.
-
-#### Query Parameters
-| Name | Value Type | Required | Default Value | Description |
-|---|---|---|---|---|
-| `confirm` | `bool` | ❌ | `true` | Controls whether to enable confirmation messages for deleting a team. Any value other than `false` will result in the default value `true` being used. |
-
-#### Logic
-0. Gets the confirmation variable from query parameters. If the query parameter is not set to `false`, then the value is set to `true`. Otherwise, the value is to `false`.
-1. Get a list containing every team object from the database.
-2. Render the code for the teams page behind the scenes.
-3. Send the rendered html.
-
-If an error occurs while executing this code, the page will instead render the error page and respond with a status of 500.
-
-#### Possible Responses
-| Method | Status Code | Status | Content | Context |
-|---|---|---|---|---|
-| GET | 200 | OK | HTML for the requested page | Normal operation |
 | GET | 500 | INTERNAL_SERVER_ERROR | Error page | An error occurs when loading team data |
-
 
 ## New Team
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
