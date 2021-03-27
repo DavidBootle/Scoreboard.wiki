@@ -6,7 +6,7 @@
 | [New Team](#new-team) | `/teams/newteam` | [GET](#get) & [POST](#post) | ✅ | ❌ |
 | [Remove Team](#remove-team) | `/teams/removeteam` | [POST](#remove-team) | ✅ | ❌ |
 
-This page contains information about the paths starting with `/team`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
+This page contains information about the paths starting with `/teams`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
 All paths are passed through the [User Bundling](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware#user-bundling) middleware.
 
