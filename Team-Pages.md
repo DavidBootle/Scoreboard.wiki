@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | [Teams](#teams) | `/teams` | [GET](#teams) | ✅ | ❌ |
 | [New Team](#new-team) | `/teams/newteam` | [GET](#get) & [POST](#post) | ✅ | ❌ |
+| [Remove Team](#remove-team) | `/teams/removeteam` | [POST](#remove-team) | ✅ | ❌ |
 
 This page contains information about the paths starting with `/team`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
@@ -100,3 +101,39 @@ The logic above describes the path during normal operation. See [Possible Respon
 | POST | 409 | CONFLICT | `{ "ok": false, "reason": "A team with the identifier {id} already exists", "errorCode": "team_exists" }` | The new team's identifier conflicted with an already existing team. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{ "ok": false, "reason": "Failed to insert team into database", "errorCode": "failed_insert" }` | The server attempted to create the team, but the operation was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{ "ok": false, "reason": "Database error", "errorCode": "database_error" }` | A fatal error occured when attempting to create the team. |
+
+## Remove Team
+
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [Remove Team](#remove-team) | `/teams/removeteam` | [POST](#remove-team) | ✅ | ❌ |
+
+#### Description
+
+This path instructs the server to delete the specified team. If the operation is successful, then clients who listen for scoreboard updates will be instructed to refresh.
+
+#### Request Parameters
+This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
+
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `id` | `String` | ✅ | N/A | The id of the team to delete |
+
+#### Logic
+1. Gets arguments from message body.
+2. Validates arguments.
+3. Connects to database.
+4. Attempts to delete the specified team.
+5. Checks if the team was deleted.
+6. If the team was deleted, update clients displaying the scoreboard and return a code 200.
+
+The logic above describes the path during normal operation. See [Possible Responses](#possible-responses-3) for alternative responses.
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| POST | 200 | OK | `{"ok":true}` | The team was deleted. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | `id` was not sent as part of the message body. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must match pattern `^[0-9]*$`</li></ul> |
+| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Failed to delete","errorCode":"failed_delete"}` | The app attempted to delete the team, but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"database_error"}` | The app encountered a fatal error when interacting with the database. |
