@@ -24,7 +24,7 @@ Generating a user auth token using POST requires you to make a request to the pa
 If the status code is 200, then the contents of the message body will be your auth token. This information may be useful when creating automated systems to interact with the scoreboard.
  
 ## Cookies
-The scoreboard checks each request for the `AuthToken` cookie. This cookie is set when you visit the `/login` page and sign in successfully, and is deleted when you visit the `/login` page.
+The scoreboard checks each request for the `AuthToken` cookie. This cookie is set when you visit the `/login` page and sign in successfully, and is deleted when you visit the `/logoff` page.
 
 ## Authorization Header
 The scoreboard also checks each request for an `Authorization` header. The header should be set in the form of typical `Bearer` authentication, or `Bearer [auth token]`.
