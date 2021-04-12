@@ -2,7 +2,7 @@
 
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [Users](#users) | `/users` | [GET](#get) | ✅ | ❌ |
+| [Users](#users) | `/users` | [GET](#users) | ✅ | ❌ |
 
 This page contains information about the paths starting with `/users`. For information on how the user object is obtained and how authentication is verified, please see Custom Middleware.
 
@@ -16,7 +16,7 @@ For information about what rendering pages means, see Rendering Pages.
 
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [Users](#users) | `/users` | [GET](#get) | ✅ | ❌ |
+| [Users](#users) | `/users` | [GET](#users) | ✅ | ❌ |
 
 #### Description
 
