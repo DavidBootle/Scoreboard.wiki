@@ -8,4 +8,4 @@ This wiki contains full documentation for the entire project, including full det
 - [Custom Middleware](https://github.com/TheWeirdSquid/Scoreboard/wiki/Custom-Middleware)
 
 ## Server Paths and Pages
-- [Team Pages](https://github.com/TheWeirdSquid/Scoreboard/wiki/Custom-Middleware)
+- [Team Pages](https://github.com/TheWeirdSquid/Scoreboard/wiki/Team-Pages)
