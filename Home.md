@@ -1,3 +1,8 @@
-Welcome to the PreCDC-Scoreboard-Node wiki!
+# Scoreboard Wiki
+This wiki contains full documentation for the entire project, including full details on various paths and explanations of some core concepts.
 
-Please see README.md for an overview of the project. The wiki pages provide in-depth documentation of some features.
+# Wiki Contents
+- [Core Concepts](https://github.com/TheWeirdSquid/Scoreboard/wiki/Core-Concepts)
+- [Custom Middleware](https://github.com/TheWeirdSquid/Scoreboard/wiki/Custom-Middleware)
+- Server Paths
+  - [Team Pages](https://github.com/TheWeirdSquid/Scoreboard/wiki/Custom-Middleware)
