@@ -99,7 +99,7 @@ The logic above describes the path during normal operation. See [Possible Respon
 |---|---|---|---|---|
 | POST | 201 | CREATED | `{ "ok": true }` | The team was created successfully. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | `name` and/or `id` and/or `score` were undefined. |
-| POST | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One or more of the following validation criteria was not met:<br><ul><li>`name`, `id`, and `score` must be at least 1 character</li><li>`name` is 40 characters or less</li><li>`name` matches pattern `^[A-Za-z0-9 \-_]+$`</li><li>`id` is exactly 3 characters</li><li>`id` matches pattern `^[0-9]*$`</li><li>`score` is less than 30 digits long</li><li>`score` matches pattern `^\-?[0-9]+$`</li><li>`score` is an integer</li></ul> |
+| POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`name` must be at least 1 character</li><li>`name` must be at most 40 characters</li><li>`name` must follow pattern `^[A-Za-z0-9 \-_\(\):]+$`</li><li>`score` must be at least one character</li><li>`score` must be at most 30 characters</li><li>`score` must follow pattern `^\-?[0-9]+$`</li><li>`score` must be an integer</li></ul> |
 | POST | 409 | CONFLICT | `{ "ok": false, "reason": "A team with the identifier {id} already exists", "errorCode": "team_exists" }` | The new team's identifier conflicted with an already existing team. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{ "ok": false, "reason": "Failed to insert team into database", "errorCode": "failed_insert" }` | The server attempted to create the team, but the operation was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{ "ok": false, "reason": "Database error", "errorCode": "database_error" }` | A fatal error occured when attempting to create the team. |
@@ -136,7 +136,7 @@ The logic above describes the path during normal operation. See [Possible Respon
 |---|---|---|---|---|
 | POST | 200 | OK | `{"ok":true}` | The team was deleted. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | `id` was not sent as part of the message body. |
-| POST | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must match pattern `^[0-9]*$`</li></ul> |
+| POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li></ul> |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Failed to delete","errorCode":"failed_delete"}` | The app attempted to delete the team, but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"database_error"}` | The app encountered a fatal error when interacting with the database. |
 
@@ -201,7 +201,7 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 |---|---|---|---|---|
 | POST | 200 | OK | `{"ok":true}` | The team was changed successfully. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
-| POST | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One of the following validation criteria was not met:<br><ul><li>`name` must have at least 1 character.</li><li>`id` must have at least 1 character.</li><li>`oldId` must have at least 1 character.</li><li>`name` must be less than 40 characters long.</li><li>`name` must match pattern `^[A-Za-z0-9 \-_]+$`.</li><li>`id` must be exactly 3 characters long.</li><li>`id` must match pattern `^[0-9]*$`.</li></ul> |
+| POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`name` must be at least 1 character</li><li>`name` must be at most 40 characters</li><li>`name` must follow pattern `^[A-Za-z0-9 \-_\(\):]+$`</li><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`oldId` must be exactly 3 characters</li><li>`oldId` must follow pattern `^[0-9]*$`</li></ul> |
 | POST | 409 | CONFLICT | `{"ok":false,"reason":"ID in use","errorCode':"TEAM_CONFLICTS"}` | The new id conflicted with an already existing team. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"No team was updated","errorCode":"FAILED_UPDATE"}` | The server attempted to update the team but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"DATABASE_ERROR"}` | A fatal error occured when attempting to modify the team. |
@@ -261,6 +261,6 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 |---|---|---|---|---|
 | POST | 200 | OK | `{"ok":true}` | The server updated the team score. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
-| POST | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One of the following validation criteria was not met:<br><ul><li>`score` must be at least 1 digit.</li><li>`id` must be exactly 3 characters.</li><li>`id` must match pattern `^[0-9]*$`.</li><li>`score` must be at most 30 characters.</li><li>`score` must match pattern `^\-?[0-9]+$`.</li><li>`score` must be an integer.</li></ul> |
+| POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`score` must be at least one character</li><li>`score` must be at most 30 characters</li><li>`score` must follow pattern `^\-?[0-9]+$`</li><li>`score` must be an integer</li></ul> |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"No team with that ID","errorCode":"FAILED_UPDATE"}` | The server attempted to change the team's score but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"DATABASE_ERROR"}` | A fatal error occurred when attempting to modify team information. |
