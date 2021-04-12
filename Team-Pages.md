@@ -6,6 +6,7 @@
 | [New Team](#new-team) | `/teams/newteam` | [GET](#get) & [POST](#post) | ✅ | ❌ |
 | [Remove Team](#remove-team) | `/teams/removeteam` | [POST](#remove-team) | ✅ | ❌ |
 | [Edit Team](#edit-team) | `/teams/editteam` | [GET](#get-1) & [POST](#post-1) | ✅ | ❌ |
+| [Change Team Score](#change-team-score) | `/teams/changescore` | [GET](#get-2) & [POST](#post-2) | ✅ | ❌ |
 
 This page contains information about the paths starting with `/teams`. For information on how the user object is obtained and how authentication is verified, please see [Custom Middleware](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware).
 
@@ -204,3 +205,62 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | POST | 409 | CONFLICT | `{"ok":false,"reason":"ID in use","errorCode':"TEAM_CONFLICTS"}` | The new id conflicted with an already existing team. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"No team was updated","errorCode":"FAILED_UPDATE"}` | The server attempted to update the team but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"DATABASE_ERROR"}` | A fatal error occured when attempting to modify the team. |
+
+## Change Team Score
+
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [Change Team Score](#change-team-score) | `/teams/changescore` | [GET](#get-2) | ✅ | ❌ |
+| [Change Team Score](#change-team-score) | `/teams/changescore` | [POST](#post-2) | ✅ | ❌ |
+
+### GET
+
+#### Description
+
+This page contains a form that allows you to change the score of team. On the page, you can select a team from a list, then set their score. Submitting the form sends a POST request to `/teams/changescore`. By setting the optional query parameter `id`, you can specify what team information should be displayed when the page loads.
+#### Query Parameters
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `id` | `String` | ❌ | `N/A` | The id of the team to display upon loading the page. Defaults to the team with the lowest id. |
+
+#### Logic
+1. Load parameters from url
+2. Connect to the database
+3. Get list of teams.
+4. Render page template
+5. Send rendered html
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| GET | 200 | OK | Requested page | Normal operation |
+| GET | 500 | INTERNAL_SERVER_ERROR | Error page | Database error |
+### POST
+
+#### Description
+
+This path instructs the server to change the score of a team. If the operation is successful, the server instructs all clients to refresh the scoreboard.
+#### Request Parameters
+This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
+
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `id` | `String` | ✅ | N/A | The ID of the team. |
+| `score` | `Int` | ✅ | N/A | The new score of the team (can be the same). |
+
+#### Logic
+1. Loads parameters from request body
+2. Validates parameters
+3. Connects to database
+4. Updates the team's score
+5. Sends response
+6. Instructs clients to refresh
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| POST | 200 | OK | `{"ok":true}` | The server updated the team score. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One of the following validation criteria was not met:<br><ul><li>`score` must be at least 1 digit.</li><li>`id` must be exactly 3 characters.</li><li>`id` must match pattern `^[0-9]*$`.</li><li>`score` must be at most 30 characters.</li><li>`score` must match pattern `^\-?[0-9]+$`.</li><li>`score` must be an integer.</li></ul> |
+| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"No team with that ID","errorCode":"FAILED_UPDATE"}` | The server attempted to change the team's score but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"DATABASE_ERROR"}` | A fatal error occurred when attempting to modify team information. |
