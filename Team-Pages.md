@@ -14,7 +14,7 @@ All paths are passed through the [User Bundling](https://github.com/PSASchool/Pr
 
 Paths marked as requiring authentication are passed through the [Authentication](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Custom-Middleware#authentication) middleware.
 
-For information about what rendering pages means, see [Rendering Pages](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Core-Concepts#rendering-pages)
+For information about what rendering pages means, see [Rendering Pages](https://github.com/PSASchool/PreCDC-Scoreboard-Node/wiki/Core-Concepts#rendering-pages).
 
 # Pages
 
