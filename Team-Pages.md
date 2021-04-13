@@ -22,26 +22,22 @@ For information about what rendering pages means, see [Rendering Pages](https://
 
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [Teams]() | `/teams` | [GET]() | ✅ | ❌ |
+| [Teams](#teams) | `/teams` | [GET](#teams) | ✅ | ❌ |
 
 #### Description
 
-This path contains a list of the teams displayed on the scoreboard, organized by their team ids. It also contains management tools used to manage the teams on the scoreboard. The blue plus button on the top right of the teams list can be used to create a new team. In addition, each team has three buttons at the end of its row. In order from left to right, the buttons are: change score, edit team, and delete team.
-
-When deleting a team, the browser will send you multiple confirmation messages. To disable these confirmation messages, set the confirm query parameter to false. See the Query Parameters section for more information.
-
+This path contains a list of the teams displayed on the scoreboard, organized by their team ids. It also contains management tools used to manage the teams on the scoreboard.
 #### Query Parameters
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `confirm` | `bool` | ❌ | `true` | Controls whether to enable confirmation messages for deleting a team. Any value other than `false` will result in the default value `true` being used. |
+| `confirm` | `bool` | ❌ | `true` | Whether to enable confirmation messages for deleting a team. |
 
 #### Logic
-1. Gets the confirmation variable from query parameters. If the query parameter is set to `false`, then the value is set to `false`. Otherwise, the value is set to `true`.
-2. Get a list containing every team object from the database.
-3. Render the code for the teams page behind the scenes.
-4. Send the rendered html.
-
-If an error occurs while executing this code, the page will instead render the error page and respond with a status of 500.
+1. Loads parameters from url
+2. Connect to the database
+3. Get all teams from the database
+4. Render page template
+5. Send rendered html
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
