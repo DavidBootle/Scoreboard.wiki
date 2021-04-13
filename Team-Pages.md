@@ -133,7 +133,7 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
 | [Edit Team](#edit-team) | `/teams/editteam` | [GET](#get-1) | ✅ | ❌ |
-| [Edit Team](#edit-team) | `/teams/editteam` | [POST](#get-1) | ✅ | ❌ |
+| [Edit Team](#edit-team) | `/teams/editteam` | [POST](#post-1) | ✅ | ❌ |
 
 ### GET
 
@@ -143,56 +143,57 @@ This page contains a form that can be used to change information about a team. T
 #### Query Parameters
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `id` | `String` | ✅ | N/A | The ID of the team to edit. |
+| `id` | `String` | ✅ | N/A | The id of the team to edit |
 
 #### Logic
-1. Reads query parameters from the url string.
-2. Validates parameters.
-3. Connects to database.
-4. Finds matching team.
-5. Renders page template.
-6. Sends rendered html.
+1. Loads parameters from url
+2. Validates parameters
+3. Connects to the database
+4. Verify the requested team exists
+5. Load the team's information
+6. Render page template
+7. Send rendered html
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
 | GET | 200 | OK | Requested page | Normal operation |
-| GET | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
-| GET | 400 | BAD_REQUEST | `One or more required parameters did not meet validation requirements.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters.</li><li>`id` must match pattern `^[0-9]*$`.</li></ul> |
-| GET | 404 | NOT_FOUND | `Team with identifier "${id}" doesn't exist.` | The requested team does not exist. |
+| GET | 400 | BAD_REQUEST | `Must include id parameter.` | The `id` parameter was not included in the url. |
+| GET | 404 | NOT_FOUND | `Team with identifier "{id}" doesn't exist.` | The team does not exist. |
 | GET | 500 | INTERNAL_SERVER_ERROR | Error page | Database error |
 ### POST
 
 #### Description
 
-This path instructs the server to update the name and id of a team in the database. Neither the name or id actually have to change, but the server will overwrite whatever values are currently in the database with the new values. If the operation is successful, the server will instruct all connected clients to refresh their scoreboards in order to display the new values.
+Instructs the server to update the name and ID of a given team. If the operation is successful, the server will instruct clients to reload the scoreboard.
 #### Request Parameters
 This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
 
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `name` | `String` | ✅ | N/A | The new name of the team (can be the same). |
-| `id` | `String` | ✅ | N/A | The new id of the team (can be the same). |
-| `oldId` | `String` | ✅ | N/A | The current id of the team. |
+| `name` | `String` | ✅ | N/A | The new name of the team |
+| `id` | `String` | ✅ | N/A | The new ID of the team |
+| `oldId` | `String` | ✅ | N/A | The old ID of the team. |
 
 #### Logic
-1. Loads parameters from message body.
-2. Validates parameters.
-3. Connects to the database.
-4. Checks for conflicting teams.
-5. Updates team information.
-6. Sends response.
-7. Updates clients with new information.
+1. Loads parameters from request body
+2. Validates parameters
+3. Connects to database
+4. Checks for conflicting teams
+5. Update team information
+6. Send response
+7. Update clients
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
-| POST | 200 | OK | `{"ok":true}` | The team was changed successfully. |
+| POST | 200 | OK | `ok` | The team information was updated. |
+| POST | 304 | NOT_MODIFIED | `Team information already matched request.` | The server updated the team's information, but nothing changed because the information in the request already matched the information in the database. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
-| POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`name` must be at least 1 character</li><li>`name` must be at most 40 characters</li><li>`name` must follow pattern `^[A-Za-z0-9 \-_\(\):]+$`</li><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`oldId` must be exactly 3 characters</li><li>`oldId` must follow pattern `^[0-9]*$`</li></ul> |
-| POST | 409 | CONFLICT | `{"ok":false,"reason":"ID in use","errorCode':"TEAM_CONFLICTS"}` | The new id conflicted with an already existing team. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"No team was updated","errorCode":"FAILED_UPDATE"}` | The server attempted to update the team but was unsuccessful. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"DATABASE_ERROR"}` | A fatal error occured when attempting to modify the team. |
+| POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`name` must be at least 1 character</li><li>`name` must be at most 40 characters</li><li>`name` must follow pattern `^[A-Za-z0-9 \-_\(\):]+$`</li><li>`oldId` must be exactly 3 characters</li><li>`oldId` must follow pattern `^[0-9]*$`</li></ul> |
+| POST | 409 | CONFLICT | `ID in use` | The new ID is already assigned to a different team. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Failed to update.` | The server attempted to update the team information but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to update team information. |
 
 ## Change Team Score
 
