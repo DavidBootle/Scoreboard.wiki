@@ -124,6 +124,7 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | POST | 200 | OK | `ok` | The team was deleted. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li></ul> |
+| POST | 404 | NOT_FOUND | `No team with id {id}.` | No team existed with the specified id. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Failed to delete` | The server attempted to delete the team but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to delete the team. |
 
