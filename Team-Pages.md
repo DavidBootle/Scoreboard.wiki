@@ -103,7 +103,6 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 #### Description
 
 This path instructs the server to delete the specified team. If the operation is successful, then clients who listen for scoreboard updates will be instructed to refresh.
-
 #### Request Parameters
 This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
 
@@ -112,23 +111,21 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | `id` | `String` | ✅ | N/A | The id of the team to delete |
 
 #### Logic
-1. Gets arguments from message body.
-2. Validates arguments.
-3. Connects to database.
-4. Attempts to delete the specified team.
-5. Checks if the team was deleted.
-6. If the team was deleted, update clients displaying the scoreboard and return a code 200.
-
-The logic above describes the path during normal operation. See [Possible Responses](#possible-responses-3) for alternative responses.
+1. Load parameters from request body
+2. Validate parameters
+3. Connect to the database
+4. Delete the team
+5. Return status code 200
+6. Update clients
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
-| POST | 200 | OK | `{"ok":true}` | The team was deleted. |
-| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | `id` was not sent as part of the message body. |
+| POST | 200 | OK | `ok` | The team was deleted. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li></ul> |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Failed to delete","errorCode":"failed_delete"}` | The app attempted to delete the team, but was unsuccessful. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"database_error"}` | The app encountered a fatal error when interacting with the database. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Failed to delete` | The server attempted to delete the team but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to delete the team. |
 
 ## Edit Team
 
