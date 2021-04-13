@@ -60,11 +60,7 @@ If an error occurs while executing this code, the page will instead render the e
 
 #### Description
 
-This page contains a form that can be used to create a new team. The form contains three inputs: `Team Name`, `Team ID`, and `Initial Score`. All three of these inputs have validation requirements. Upon submission, client-side javascript code will send the inputted data to `/teams/newteam` via POST and wait for the server's response. If the server sends back an error message, the client-side javascript will process it and display an alert based on the server's response. If the servers sends back a success message, the client-side javascript will display a success message. To see all the possible responses from the server, see the [POST](#post) path for New Team.
-#### Logic
-1. Render the code for the page.
-2. Send the rendered html.
-
+This page contains a form that can be used to create a new team. When the form is submitted, the data is sent to `/teams/newteam` via POST.
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
@@ -79,30 +75,28 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `name` | `String` | ✅ | N/A | The name of the new team |
-| `id` | `String` | ✅ | N/A | The id of the new team |
-| `score` | `String` | ✅ | N/A | The initial score of the new team |
+| `name` | `String` | ✅ | N/A | The name of the new team. |
+| `id` | `String` | ✅ | N/A | The id of the new team. |
+| `score` | `String` | ✅ | N/A | The initial score of the new team. |
 
 #### Logic
-1. Gets the request parameters from request body.
-2. Validates parameters.
-3. Connects to the database.
-4. Checks for conflicting teams (teams with the same `id` as the new team).
-5. If there are no conflicting teams, then attempts to add the new team to the database.
-6. Checks to see if the new team was added.
-7. If the team was added, sends 201 response.
-
-The logic above describes the path during normal operation. See [Possible Responses](#possible-responses-2) for alternative responses.
+1. Loads parameters from the request body
+2. Validates parameters
+3. Connects to the database
+4. Checks for conflicting teams (teams with the same `id` as the new team)
+5. If there are no conflicting teams, then attempts to add the new team to the database
+6. Checks to see if the new team was added
+7. If the team was added, sends 201 response
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
-| POST | 201 | CREATED | `{ "ok": true }` | The team was created successfully. |
-| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | `name` and/or `id` and/or `score` were undefined. |
+| POST | 201 | CREATED | `ok` | The team was created. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`name` must be at least 1 character</li><li>`name` must be at most 40 characters</li><li>`name` must follow pattern `^[A-Za-z0-9 \-_\(\):]+$`</li><li>`score` must be at least one character</li><li>`score` must be at most 30 characters</li><li>`score` must follow pattern `^\-?[0-9]+$`</li><li>`score` must be an integer</li></ul> |
-| POST | 409 | CONFLICT | `{ "ok": false, "reason": "A team with the identifier {id} already exists", "errorCode": "team_exists" }` | The new team's identifier conflicted with an already existing team. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{ "ok": false, "reason": "Failed to insert team into database", "errorCode": "failed_insert" }` | The server attempted to create the team, but the operation was unsuccessful. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{ "ok": false, "reason": "Database error", "errorCode": "database_error" }` | A fatal error occured when attempting to create the team. |
+| POST | 409 | CONFLICT | `A team with the identifier {id} already exists` | The new team conflicted with an already existing team. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Failed to insert team into database` | The server attempted to create the team but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to create the team. |
 
 ## Remove Team
 
