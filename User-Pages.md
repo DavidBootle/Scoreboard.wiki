@@ -79,6 +79,6 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 |---|---|---|---|---|
 | POST | 201 | CREATED | `ok` | The new user was created |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
-| POST | 409 | CONFLICT | A user with the username {username} already exists | The new user conflicted with an already existing user. |
+| POST | 409 | CONFLICT | `A user with the username {username} already exists` | The new user conflicted with an already existing user. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Failed to insert user into database` | The server attempted to create the user but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to create the user. |
