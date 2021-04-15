@@ -5,6 +5,7 @@
 | [Users](#users) | `/users` | [GET](#users) | ✅ | ❌ |
 | [New User](#new-user) | `/users/newuser` | [GET](#get) & [POST](#post) | ✅ | ❌ |
 | [Delete User](#delete-user) | `/users/deleteuser` | [POST](#delete-user) | ✅ | ❌ |
+| [Change User Password](#change-user-password) | `/users/changepassword` | [GET](#get-1) & [POST](#post-1) | ✅ | ❌ |
 
 This page contains information about the paths starting with `/users`. For information on how the user object is obtained and how authentication is verified, please see Custom Middleware.
 
@@ -123,3 +124,46 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | POST | 404 | NOT_FOUND | `User does not exist` | The user does not exist. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Failed to delete.` | The server attempted to delete the user but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to delete the user. |
+
+## Change User Password
+
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [Change User Password](#change-user-password) | `/users/changepassword` | [GET](#get-1) | ✅ | ❌ |
+| [Change User Password](#change-user-password) | `/users/changepassword` | [POST](#post-1) | ✅ | ❌ |
+
+### GET
+
+#### Description
+
+A form that allows you change your password. Upon submission, a post request is sent to `/users/changepassword`.
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| GET | 200 | OK | Requested page | Normal operation |
+### POST
+
+#### Description
+
+Instructs the server to change the password of a user. Normal users can only change their own password; attempting to change someone else's results in a 403 error. The master user can change the password of any other user. The master user's password cannot be changed.
+#### Logic
+1. Loads parameters from request body
+2. Validates parameters
+3. Verifies that the user is not attempting to change another user's password
+4. Verifies that the user is not attempting to change the master user's password
+5. Connects to database
+6. Encrypts password
+7. Updates user
+8. Verifies that the user was updated
+9. Sends response
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| POST | 200 | OK | `ok` | The server updated the user's password. |
+| POST | 304 | NOT_MODIFIED | N/A | The server updated the user's password, but no data changed because the information in the database matched the information in the request. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
+| POST | 403 | FORBIDDEN | `Cannot change the password of another user.` | An attempt was made to change the password of another user. |
+| POST | 403 | FORBIDDEN | `Cannot change the password of the master user.` | An attempt was made to change the password of the master user. |
+| POST | 404 | NOT_FOUND | `No user found.` | No user with the given username was found in the database. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to update the user's password. |
