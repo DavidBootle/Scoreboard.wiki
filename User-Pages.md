@@ -4,6 +4,7 @@
 |---|---|---|---|---|
 | [Users](#users) | `/users` | [GET](#users) | ✅ | ❌ |
 | [New User](#new-user) | `/users/newuser` | [GET](#get) & [POST](#post) | ✅ | ❌ |
+| [Delete User](#delete-user) | `/users/deleteuser` | [POST](#delete-user) | ✅ | ❌ |
 
 This page contains information about the paths starting with `/users`. For information on how the user object is obtained and how authentication is verified, please see Custom Middleware.
 
@@ -82,3 +83,43 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | POST | 409 | CONFLICT | `A user with the username {username} already exists` | The new user conflicted with an already existing user. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Failed to insert user into database` | The server attempted to create the user but was unsuccessful. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to create the user. |
+
+## Delete User
+
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [Delete User](#delete-user) | `/users/deleteuser` | [POST](#delete-user) | ✅ | ❌ |
+
+#### Description
+
+Instructs the server to delete a user. When called by a normal user, the request will be denied if the user set to be deleted is not the user making the request. Only the master user can delete users other than itself. No user can delete the master user. If the operation is successful, then the server instructs clients to reload the user list. The user being deleted will also be signed out of all connected clients.
+#### Request Parameters
+This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
+
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `username` | `String` | ✅ | N/A | The username of the user to delete. |
+
+#### Logic
+1. Loads parameters from request body
+2. Validates parameters
+3. Checks to make sure user making the request has permission to delete the targeted user
+4. Connects to database
+5. Verifies targeted user exists
+6. Verifies targeted user is not the master user
+7. Removes the user from the database
+8. Verifies that the user was deleted
+9. Updates clients
+10. Logs off deleted user
+11. Sends response
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| POST | 200 | OK | `ok` | User {username} was removed. |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
+| POST | 403 | FORBIDDEN | `Cannot delete another user.` | The user making the request tried to delete a user other than themself. |
+| POST | 403 | FORBIDDEN | `Cannot delete the master user.` | The targeted user was the master user, which cannot be deleted. |
+| POST | 404 | NOT_FOUND | `User does not exist` | The user does not exist. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Failed to delete.` | The server attempted to delete the user but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to delete the user. |
