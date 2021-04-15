@@ -188,7 +188,7 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
 | POST | 200 | OK | `ok` | The team information was updated. |
-| POST | 304 | NOT_MODIFIED | `Team information already matched request.` | The server updated the team's information, but nothing changed because the information in the request already matched the information in the database. |
+| POST | 304 | NOT_MODIFIED | N/A | The server updated the team's information, but nothing changed because the information in the request already matched the information in the database. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`name` must be at least 1 character</li><li>`name` must be at most 40 characters</li><li>`name` must follow pattern `^[A-Za-z0-9 \-_\(\):]+$`</li><li>`oldId` must be exactly 3 characters</li><li>`oldId` must follow pattern `^[0-9]*$`</li></ul> |
 | POST | 409 | CONFLICT | `ID in use` | The new ID is already assigned to a different team. |
