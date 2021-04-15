@@ -210,14 +210,7 @@ This page contains a form that allows you to change the score of team. On the pa
 #### Query Parameters
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `id` | `String` | ❌ | `N/A` | The id of the team to display upon loading the page. Defaults to the team with the lowest id. |
-
-#### Logic
-1. Load parameters from url
-2. Connect to the database
-3. Get list of teams.
-4. Render page template
-5. Send rendered html
+| `id` | `String` | ❌ | `The team with the lowest team ID` | The ID of the team whose information to load. |
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
@@ -228,28 +221,31 @@ This page contains a form that allows you to change the score of team. On the pa
 
 #### Description
 
-This path instructs the server to change the score of a team. If the operation is successful, the server instructs all clients to refresh the scoreboard.
+Instructs the server to change the score of a team. If the operation is completed successfully, the server instructs connected clients to reload.
 #### Request Parameters
 This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
 
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `id` | `String` | ✅ | N/A | The ID of the team. |
-| `score` | `Int` | ✅ | N/A | The new score of the team (can be the same). |
+| `id` | `String` | ✅ | N/A | The id of the team whose score to update. |
+| `score` | `String` | ✅ | N/A | The new score of the team. |
 
 #### Logic
 1. Loads parameters from request body
 2. Validates parameters
-3. Connects to database
-4. Updates the team's score
-5. Sends response
-6. Instructs clients to refresh
+3. Connect to database
+4. Attempts to update team information
+5. Verifies that the team existed
+6. Verifies that data was changed
+7. Sends response
+8. Updates clients
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
-| POST | 200 | OK | `{"ok":true}` | The server updated the team score. |
+| POST | 200 | OK | `ok` | The server updated the team's score. |
+| POST | 304 | NOT_MODIFIED | N/A | The server updated the team's score, but no data was changed since the data in the request matched the data in the database. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 400 | BAD_REQUEST | `Parameter '{name}' failed to meet validation criteria.` | One of the following validation criteria was not met:<br><ul><li>`id` must be exactly 3 characters</li><li>`id` must follow pattern `^[0-9]*$`</li><li>`score` must be at least one character</li><li>`score` must be at most 30 characters</li><li>`score` must follow pattern `^\-?[0-9]+$`</li><li>`score` must be an integer</li></ul> |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"No team with that ID","errorCode":"FAILED_UPDATE"}` | The server attempted to change the team's score but was unsuccessful. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"DATABASE_ERROR"}` | A fatal error occurred when attempting to modify team information. |
+| POST | 404 | NOT_FOUND | `No team with that ID` | The team does not exist. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to update the team's score. |
