@@ -23,8 +23,8 @@ For information about what rendering pages means, see Rendering Pages.
 
 This page contains tools for managing user accounts. It has a list of the current users and tools for creating new users, logging out of the current user account, changing the password of the current user account, and deleting the current user account. In addition, if the current user account is the master user, tools are available for logging out any user, resetting any user password, and deleting any user account.
 #### Logic
-1. Connect to the database
-2. Get list of users
+1. Connect to database
+2. Get users from database
 3. Render page template
 4. Send rendered html
 
