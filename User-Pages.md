@@ -38,18 +38,14 @@ This page contains tools for managing user accounts. It has a list of the curren
 
 | Title | Path | Method | Requires Authentication | Requires Master Authentication |
 |---|---|---|---|---|
-| [New User](#new-user) | `/users/newuser` | [GET](#get) | ✅ | ❌ |
-| [New User](#new-user) | `/users/newuser` | [POST](#post) | ✅ | ❌ |
+| [New User](#new-user) | `/users/newteam` | [GET](#get) | ✅ | ❌ |
+| [New User](#new-user) | `/users/newteam` | [POST](#post) | ✅ | ❌ |
 
 ### GET
 
 #### Description
 
 This page contains a form for adding new user accounts. When the form is submitted, a POST request is sent to `/users/newuser`.
-#### Logic
-1. Renders page template
-2. Sends rendered html
-
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
@@ -58,28 +54,31 @@ This page contains a form for adding new user accounts. When the form is submitt
 
 #### Description
 
-This path instructs the server to create a new user. The `password` parameter is stored in the database using one way encryption techniques for security. If the operation is successful, then all clients are instructed to reload the users list.
+This path instructs the server to create a new user. The password parameter is stored in the database using one way encryption techniques for security. If the operation is successful, then all clients are instructed to reload the users list.
 #### Request Parameters
 This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
 
 | Name | Value Type | Required | Default Value | Description |
 |---|---|---|---|---|
-| `username` | `String` | ✅ | N/A | The username of the new user |
-| `password` | `String` | ✅ | N/A | The password of the new user |
+| `username` | `String` | ✅ | N/A | The username of the new user. |
+| `password` | `String` | ✅ | N/A | The password of the new user. |
 
 #### Logic
-1. Loads parameters from message body
-2. Validates parameters
-3. Connects to the database
-4. Create the user
-5. Send response
-6. Update clients
+1. Load parameters from request body
+2. Validate parameters
+3. Encrypt password
+4. Connect to database
+5. Check for conflicting users
+6. Insert new user into database
+7. Verify that user was created
+8. Send response
+9. Update clients
 
 #### Possible Responses
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
-| POST | 201 | CREATED | `{"ok":true}` | The user was created |
+| POST | 201 | CREATED | `ok` | The new user was created |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
-| POST | 409 | CONFLICT | `{"ok": false, "reason": "A user with the username {username} already exists", "errorCode": "user_exists"}` | The new user conflicted with an already existing user. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Failed to insert user into database","errorCode":"failed_insert"}` | The server attempted to create the user but was unsuccessful. |
-| POST | 500 | INTERNAL_SERVER_ERROR | `{"ok":false,"reason":"Database error","errorCode":"database_error"}` | A fatal error occurred when attempting to create the user. |
+| POST | 409 | CONFLICT | A user with the username {username} already exists | The new user conflicted with an already existing user. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Failed to insert user into database` | The server attempted to create the user but was unsuccessful. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to create the user. |
