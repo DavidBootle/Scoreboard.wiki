@@ -7,6 +7,7 @@
 | [Delete User](#delete-user) | `/users/deleteuser` | [POST](#delete-user) | ✅ | ❌ |
 | [Change User Password](#change-user-password) | `/users/changepassword` | [GET](#get-1) & [POST](#post-1) | ✅ | ❌ |
 | [Logout User](#logout-user) | `/users/master/logoutuser` | [GET](#get-2) & [POST](#post-2) | ✅ | ✅ |
+| [Master Change Password](#master-change-password) | `/users/master/changepassword` | [GET](#master-change-password) | ✅ | ✅ |
 
 This page contains information about the paths starting with `/users`. For information on how the user object is obtained and how authentication is verified, please see Custom Middleware.
 
@@ -226,3 +227,24 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 404 | NOT_FOUND | `User does not exist` | The user does not exist. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to logging out the user. |
+
+## Master Change Password
+
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [Master Change Password](#master-change-password) | `/users/master/changepassword` | [GET](#master-change-password) | ✅ | ✅ |
+
+#### Description
+
+This page can be used by the master user to change the password of any other user. When the form is submitted, it sends a POST request to `/users/changepassword`.
+#### Logic
+1. Connects to the database
+2. Gets list of users
+3. Renders page template
+4. Sends rendered html
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| GET | 200 | OK | Requested page | Normal operation |
+| GET | 500 | INTERNAL_SERVER_ERROR | Error page | Database error |
