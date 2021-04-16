@@ -146,6 +146,14 @@ A form that allows you change your password. Upon submission, a post request is 
 #### Description
 
 Instructs the server to change the password of a user. Normal users can only change their own password; attempting to change someone else's results in a 403 error. The master user can change the password of any other user. The master user's password cannot be changed.
+#### Request Parameters
+This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
+
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `username` | `String` | ✅ | N/A | The username of the user who's password should be changed |
+| `password` | `String` | ✅ | N/A | The new password of the user, in plaintext. |
+
 #### Logic
 1. Loads parameters from request body
 2. Validates parameters
