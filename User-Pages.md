@@ -6,6 +6,7 @@
 | [New User](#new-user) | `/users/newuser` | [GET](#get) & [POST](#post) | ✅ | ❌ |
 | [Delete User](#delete-user) | `/users/deleteuser` | [POST](#delete-user) | ✅ | ❌ |
 | [Change User Password](#change-user-password) | `/users/changepassword` | [GET](#get-1) & [POST](#post-1) | ✅ | ❌ |
+| [Logout User](#logout-user) | `/users/master/logoutuser` | [GET](#get-2) & [POST](#post-2) | ✅ | ✅ |
 
 This page contains information about the paths starting with `/users`. For information on how the user object is obtained and how authentication is verified, please see Custom Middleware.
 
@@ -174,3 +175,54 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | POST | 403 | FORBIDDEN | `Cannot change the password of the master user.` | An attempt was made to change the password of the master user. |
 | POST | 404 | NOT_FOUND | `No user found.` | No user with the given username was found in the database. |
 | POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to update the user's password. |
+
+## Logout User
+
+| Title | Path | Method | Requires Authentication | Requires Master Authentication |
+|---|---|---|---|---|
+| [Logout User](#logout-user) | `/users/master/logoutuser` | [GET](#get-2) | ✅ | ✅ |
+| [Logout User](#logout-user) | `/users/master/logoutuser` | [POST](#post-2) | ✅ | ✅ |
+
+### GET
+
+#### Description
+
+This page contains a user selector and a button. It is used to log out a user. This page is only available to the master user. Upon submission, a POST request is sent to `/users/master/logoutuser`.
+#### Logic
+1. Connects to database
+2. Gets user list from database
+3. Renders page tepmlate
+4. Sends rendered html
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| GET | 200 | OK | Requested page | Normal operation |
+| GET | 500 | INTERNAL_SERVER_ERROR | Error page | Database error |
+### POST
+
+#### Description
+
+This path instructs the server to force log out a user. It can only be accessed by the master user.
+#### Request Parameters
+This path only accepts JSON data. When sending a request, the `Content-Type` header must be set to `application/json`, and the request body must be a JSON string that contains all the parameters listed below.
+
+| Name | Value Type | Required | Default Value | Description |
+|---|---|---|---|---|
+| `username` | `String` | ✅ | N/A | The username of the user to log out. |
+
+#### Logic
+1. Loads parameters from request body
+2. Validates parameters
+3. Connects to database
+4. Unsets user's auth token
+5. Sends logout to user's clients
+6. Sends response
+
+#### Possible Responses
+| Method | Status Code | Status | Content | Context |
+|---|---|---|---|---|
+| POST | 200 | OK | `ok` | The user was logged out |
+| POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
+| POST | 404 | NOT_FOUND | `User does not exist` | The user does not exist. |
+| POST | 500 | INTERNAL_SERVER_ERROR | `Database error` | A fatal error occurred when attempting to logging out the user. |
