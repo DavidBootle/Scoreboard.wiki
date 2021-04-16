@@ -169,7 +169,6 @@ This path only accepts JSON data. When sending a request, the `Content-Type` hea
 | Method | Status Code | Status | Content | Context |
 |---|---|---|---|---|
 | POST | 200 | OK | `ok` | The server updated the user's password. |
-| POST | 304 | NOT_MODIFIED | N/A | The server updated the user's password, but no data changed because the information in the database matched the information in the request. |
 | POST | 400 | BAD_REQUEST | `One or more required parameters are missing.` | A required parameter was not sent as part of the message body. |
 | POST | 403 | FORBIDDEN | `Cannot change the password of another user.` | An attempt was made to change the password of another user. |
 | POST | 403 | FORBIDDEN | `Cannot change the password of the master user.` | An attempt was made to change the password of the master user. |
